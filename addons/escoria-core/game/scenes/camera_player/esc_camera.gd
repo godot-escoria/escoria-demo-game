@@ -7,6 +7,9 @@ enum CameraModes {
 	FOLLOW
 }
 
+## Current camera mode (one of [enum CameraModes]).
+var mode
+
 ## Reference to the tween node for animating camera movements.
 var _tween: Tween3:
 	get = get_tween
@@ -19,8 +22,6 @@ var _previously_followed_target: Node = null
 
 ## The object to follow.
 var _follow_target: Node = null
-
-var mode
 
 ## Target zoom of the camera.
 var _zoom_target: Vector2
