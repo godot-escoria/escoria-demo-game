@@ -216,7 +216,10 @@ func get_save_data() -> Dictionary:
 			save_data["playback_position"] = self.node.get_playback_position()
 
 	if self.global_id == ESCObjectManager.CAMERA:
-		save_data["target"] = self.node.get("_follow_target").global_id
+		var camera: ESCCamera = self.node as ESCCamera
+		save_data["target"] = camera._follow_target.global_id if camera._follow_target != null \
+			else camera._previously_followed_target
+		save_data["mode"] = self.node.get("mode")
 		var camera_limit_id = escoria.main.get_camera_limit_id_for_room(escoria.main.current_scene)
 		if camera_limit_id != null:
 			save_data["limit_id"] = camera_limit_id
