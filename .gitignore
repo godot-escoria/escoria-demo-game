@@ -30,3 +30,5 @@ addons/gdUnit4/GdUnitRunner.cfg
 
 # AI files
 CLAUDE.md
+addons/godot_ai
+addons/.godot_ai_update
