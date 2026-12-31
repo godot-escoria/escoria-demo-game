@@ -116,7 +116,9 @@ func _ready():
 
 
 func _process(_delta):
-	if _current_character.is_inside_tree() and \
+	# Nothing to follow until `say()` sets the speaking character.
+	if is_instance_valid(_current_character) \
+			and _current_character.is_inside_tree() and \
 			is_instance_valid(dialog_location_node):
 		# Position the RichTextLabel on the character's dialog position, if any.
 		position = dialog_location_node.get_global_transform_with_canvas().origin
